@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Relationship vs Closed Relationship</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d32f2f;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 2px solid #e0e0e0;
+            padding: 15px;
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        th {
+            background-color: #f44336;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #ffebee;
+        }
+
+        .clickable {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .clickable:hover {
+            transform: scale(1.02);
+        }
+
+        .image-cell img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: filter 2s ease;
+        }
+
+        .text-content {
+            display: none;
+            padding: 15px;
+            background-color: #fff3e0;
+            border-left: 4px solid #ff9800;
+            margin-top: 10px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 5px #ff0000; }
+            to { box-shadow: 0 0 20px #ff0000, 0 0 30px #ff0000; }
+        }
+
+        .voice-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: #4caf50;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mga Rason Bakit Gusto Ko Open Relationship</h1>
+        
+        <div class="table-container">
+            <table id="relationshipTable">
+                <thead>
+                    <tr>
+                        <th>Era</th>
+                        <th>Rason</th>
+                        <th>Detalye</th>
+                        <th>Visual</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Monogamy Era</strong></td>
+                        <td class="clickable">Limitado sa pagpipilian</td>
+                        <td class="clickable">Isang tao lamang ang pinahihintulutan</td>
+                        <td class="clickable image-cell"><img src="https://picsum.photos/seed/monogamy/300/200.jpg" alt="Monogamy"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bigamy Era</strong></td>
+                        <td class="clickable">Panganib sa legalidad</td>
+                        <td class="clickable">Maaaring magka-problema sa batas</td>
+                        <td class="clickable image-cell"><img src="https://picsum.photos/seed/bigamy/300/200.jpg" alt="Bigamy"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ex Era</strong></td>
+                        <td class="clickable">Nabubuang na sa nakaraan</td>
+                        <td class="clickable">Laging may hinihinalang eks</td>
+                        <td class="clickable image-cell"><img src="https://picsum.photos/seed/ex/300/200.jpg" alt="Ex Relationships"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Closed Relationship</strong></td>
+                        <td class="clickable">Walang kalayaan</td>
+                        <td class="clickable">Napipilitang magtiis</td>
+                        <td class="clickable image-cell"><img src="https://picsum.photos/seed/closed/300/200.jpg" alt="Closed Relationship"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Open Relationship</strong></td>
+                        <td class="clickable">Kalayaan sa pagpipilian</td>
+                        <td class="clickable">Maaari kang magkaroon ng iba</td>
+                        <td class="clickable image-cell"><img src="https://picsum.photos/seed/open/300/200.jpg" alt="Open Relationship"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="detailsContainer"></div>
+
+        <div class="footer">
+            <p>Tandaan: Lahat ng impormasyon ay base sa personal na karanasan.</p>
+        </div>
+    </div>
+
+    <script>
+        // Text-to-Speech setup
+        const synth = window.speechSynthesis;
+
+        // Table data
+        const tableData = [
+            {
+                era: "Monogamy Era",
+                reason: "Limitado sa pagpipilian",
+                details: "Sa monogamy, napipilitang magtiis ka sa isang tao kahit na hindi ka masaya. Walang ibang opsyon kundi tanggapin ang sitwasyon.",
+                image: "https://picsum.photos/seed/monogamy/300/200.jpg"
+            },
+            {
+                era: "Bigamy Era",
+                reason: "Panganib sa legalidad",
+                details: "Ang bigamy ay ilegal sa maraming bansa. Magkakaroon ka ng problema sa batas kung mapagkakamalan kang may dalawang asawa.",
+                image: "https://picsum.photos/seed/bigamy/300/200.jpg"
+            },
+            {
+                era: "Ex Era",
+                reason: "Nabubuang na sa nakaraan",
+                details "Sa ex era, laging may hinihinalang eks na nakakaapekto sa kasalukuyang relasyon. Hindi ka makakapag-move on dahil sa mga nakaraang karanasan.",
+                image: "https://picsum.photos/seed/ex/300/200.jpg"
+            },
+            {
+                era: "Closed Relationship",
+                reason: "Walang kalayaan",
+                details: "Sa closed relationship, napipilitang magtiis ka kahit na hindi ka masaya. Wala kang karapatan magkaroon ng iba.",
+                image: "https://picsum.photos/seed/closed/300/200.jpg"
+            },
+            {
+                era: "Open Relationship",
+                reason: "Kalayaan sa pagpipilian",
+                details: "Sa open relationship, may kalayaan kang magkaroon ng iba. Hindi ka napipilitang magtiis sa isang tao.",
+                image: "https://picsum.photos/seed/open/300/200.jpg"
+            }
+        ];
+
+        // Add click event listeners
+        document.querySelectorAll('.clickable').forEach((cell, index) => {
+            cell.addEventListener('click', function() {
+                showDetails(index);
+            });
+        });
+
+        function showDetails(index) {
+            const data = tableData[index];
+            const container = document.getElementById('detailsContainer');
+            
+            // Create detail content
+            const detailDiv = document.createElement('div');
+            detailDiv.className = 'text-content';
+            detailDiv.innerHTML = `
+                <h3>${data.era}: ${data.reason}</h3>
+                <p>${data.details}</p>
+                <img src="${data.image}" style="max-width: 100%; height: auto; margin-top: 15px;">
+            `;
+            
+            // Clear previous content
+            container.innerHTML = '';
+            container.appendChild(detailDiv);
+            
+            // Apply visual effects
+            setTimeout(() => {
+                detailDiv.classList.add('glow-effect');
+                
+                // Change image hue/saturation
+                const img = detailDiv.querySelector('img');
+                if (img) {
+                    img.style.filter = `hue-rotate(${Math.random() * 360}deg) saturate(${Math.random() * 2 + 1})`;
+                }
+            }, 500);
+
+            // Speak the content
+            speakInTagalog(data.details);
+        }
+
+        function speakInTagalog(text) {
+            // Cancel any ongoing speech
+            synth.cancel();
+            
+            // Create speech utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'tl-PH'; // Tagalog language code
+            
+            // Add voice indicator
+            const voiceIndicator = document.createElement('span');
+            voiceIndicator.className = 'voice-indicator';
+            document.body.appendChild(voiceIndicator);
+            
+            // Start speaking
+            synth.speak(utterance);
+            
+            // Remove voice indicator when done
+            utterance.onend = () => {
+                voiceIndicator.remove();
+            };
+        }
+
+        // Initial welcome message
+        window.onload = function() {
+            setTimeout(() => {
+                speakInTagalog("Maligayang araw! Narito ang iyong talahanayan tungkol sa mga rason kung bakit gusto ko na ng open relationship.");
+            }, 1000);
+        };
+    </script>
+</body>
+</html>
